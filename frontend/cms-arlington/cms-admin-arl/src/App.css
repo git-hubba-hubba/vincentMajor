@@ -1874,3 +1874,55 @@ body{
 .memberNameButton:hover { text-decoration:underline; }
 .memberViewProfile { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:44px; margin-top:12px; padding:8px 12px; border:1px solid #bfd9e4; border-radius:6px; background:#edf8fc; color:#245e75; font-size:14px; font-weight:700; }
 .memberViewProfile:hover { background:#dceff6; }
+
+/* Fit profile dialogs to the phone viewport, including browser chrome. */
+@media (max-width:650px) {
+  .profileModal.profileStudio {
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    max-height:calc(100svh - 32px);
+    max-height:calc(100dvh - 32px);
+    padding:14px;
+    overflow:auto;
+    overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
+  }
+  dialog.memberProfileModal {
+    position:fixed;
+    inset:0;
+    margin:auto;
+    width:calc(100% - 24px);
+    max-width:calc(100% - 24px);
+    max-height:calc(100svh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  }
+  .profileStudio .profileIdentity {
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+  }
+  .profileStudio .profileIdentityCopy {
+    flex:none;
+    width:100%;
+    padding-top:0;
+    overflow-wrap:anywhere;
+  }
+  .profileStudio .profileQuickActions {
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+  .profileStudio .profileQuickActions>button {
+    min-height:44px;
+    min-width:0;
+    flex:1 1 110px;
+  }
+  .memberProfileModal .profileCoverCaption {
+    padding-right:0;
+    overflow-wrap:anywhere;
+  }
+  .memberProfileModal .profileCover { padding-top:60px; }
+  .memberProfileModal .memberProfileSince { text-align:center; }
+  .memberProfileDetails { grid-template-columns:minmax(0,1fr); }
+  .memberProfileDetails>section { min-width:0; overflow-wrap:anywhere; }
+}

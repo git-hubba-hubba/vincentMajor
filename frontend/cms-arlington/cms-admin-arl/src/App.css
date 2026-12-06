@@ -1868,3 +1868,9 @@ body{
   overflow:visible;
 }
 .notificationToggle>.siteIcon,.profileQuickActions .siteIcon,.profilePanelNav .siteIcon { width:20px; height:20px; }
+
+/* Keep member profiles discoverable and easy to open on touch screens. */
+.memberNameButton { display:block; min-height:44px; padding:0; border:0; background:transparent; color:inherit; font:inherit; text-align:inherit; overflow-wrap:anywhere; }
+.memberNameButton:hover { text-decoration:underline; }
+.memberViewProfile { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:44px; margin-top:12px; padding:8px 12px; border:1px solid #bfd9e4; border-radius:6px; background:#edf8fc; color:#245e75; font-size:14px; font-weight:700; }
+.memberViewProfile:hover { background:#dceff6; }

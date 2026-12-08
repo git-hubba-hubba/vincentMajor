@@ -61,11 +61,17 @@ test('password recovery delivers private expiring links and revokes sessions',as
     await request('/auth/reset-password',{token:another,password:'AnotherPassword!'},undefined,400);
     assert.equal(database.prepare('SELECT COUNT(*) count FROM password_resets').get().count,0);
     failDelivery=true;
-    assert.deepEqual(await request('/auth/forgot-password',{email:'member@example.com'}),unknown);
+    const failed=await request('/auth/forgot-password',{email:'member@example.com'},undefined,503);
+    assert.match(failed.error,/could not be sent/);
     assert.equal(database.prepare('SELECT COUNT(*) count FROM password_resets').get().count,0);
+    failDelivery=false;
+    await request('/auth/forgot-password',{email:'member@example.com'});
+    const retry=tokenFrom(emails[3]);
+    await request('/auth/reset-password',{token:retry,password:'RetryPassword123!'});
+    await request('/auth/login',{email:'member@example.com',password:'RetryPassword123!'});
     for(let index=0;index<5;index++)await request('/auth/forgot-password',{email:'rate@example.com'});
     await request('/auth/forgot-password',{email:'rate@example.com'},undefined,429);
-    assert.equal(emails.length,3);
+    assert.equal(emails.length,4);
   }finally{
     database?.close();
     if(child.exitCode===null){const exited=once(child,'exit');child.kill();await exited;}

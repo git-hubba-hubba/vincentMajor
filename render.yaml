@@ -35,6 +35,12 @@ services:
         sync: false
       - key: CLOUDINARY_UPLOAD_PRESET
         sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
+      - key: PASSWORD_RESET_URL
+        value: https://www.impactingcities.com/
     disk:
       name: impact-arlington-data
       mountPath: /var/data

@@ -19,6 +19,9 @@ ADMIN_PASSWORD=a-unique-password-of-at-least-12-characters
 CLIENT_ORIGIN=https://www.impactingcities.com,https://impactingcities.com,https://impact-arlington-web.onrender.com
 CLOUDINARY_CLOUD_NAME=your-cloud-name
 CLOUDINARY_UPLOAD_PRESET=your-restricted-upload-preset
+RESEND_API_KEY=your-resend-api-key
+EMAIL_FROM=Impact Arlington <no-reply@your-verified-domain.com>
+PASSWORD_RESET_URL=https://www.impactingcities.com/
 ```
 
 Frontend value:
@@ -28,6 +31,12 @@ VITE_API_URL=https://impact-arlington-api.onrender.com/api
 ```
 
 Use the actual Render service URLs. If you add a custom frontend domain, update `CLIENT_ORIGIN` and redeploy the API. Multiple allowed origins can be comma-separated.
+
+Password recovery requires `RESEND_API_KEY` and `EMAIL_FROM` on the API service.
+Verify the sender's domain in Resend and use an address on that domain for
+`EMAIL_FROM`. For an existing Render service, add these values under
+**Environment**, set `PASSWORD_RESET_URL` to the frontend URL, then save and
+redeploy. The backend's local `.env` is not deployed to Render.
 
 ## 3. Verify production
 
@@ -39,6 +48,11 @@ https://impact-arlington-web.onrender.com
 ```
 
 Then sign in with `ADMIN_EMAIL` and `ADMIN_PASSWORD`, upload a test profile image, create a test record, restart the API service, and confirm both still exist.
+
+Use **Forgot password?** with an existing account, confirm the email arrives,
+and follow the link to set a new password. Confirm the new password signs in
+and the old password no longer works. Failed email delivery returns an error
+instead of reporting that a link was sent.
 
 ## Persistence and backups
 

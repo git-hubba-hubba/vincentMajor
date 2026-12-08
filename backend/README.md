@@ -19,6 +19,10 @@ and set `PASSWORD_RESET_URL` to the public frontend URL (HTTPS in production).
 The URL defaults to the first `CLIENT_ORIGIN` entry. Delivery uses the
 [Resend email API](https://resend.com/docs/api-reference/emails/send-email).
 Production returns an unavailable message if delivery is not configured.
+Render's Blueprint prompts for `RESEND_API_KEY` and `EMAIL_FROM`; existing
+services must also have these values set in the API service's Environment tab.
+If the email provider rejects a request or times out, the API returns a retryable
+error and removes the unsent reset token instead of displaying success.
 With `NODE_ENV=development` and no email credentials, reset links appear only in
 the backend console for local testing. Never use development mode in production.
 

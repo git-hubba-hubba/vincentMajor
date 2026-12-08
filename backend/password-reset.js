@@ -64,7 +64,11 @@ export async function handlePasswordReset(req,res,path,{send,body}) {
       url.hash=new URLSearchParams({'reset-password':token}).toString();
       db.prepare('INSERT INTO password_resets(token_hash,user_id,expires_at) VALUES(?,?,?)').run(tokenHash,account.id,Date.now()+30*60*1000);
       try{await deliverReset(account.email,url.toString());}
-      catch{db.prepare('DELETE FROM password_resets WHERE token_hash=?').run(tokenHash);console.error('Password reset email delivery failed.');}
+      catch{
+        db.prepare('DELETE FROM password_resets WHERE token_hash=?').run(tokenHash);
+        console.error('Password reset email delivery failed. Check RESEND_API_KEY, EMAIL_FROM, and the email provider status.');
+        return reply(503,{error:'Password reset email could not be sent. Please try again later or contact support.'});
+      }
     }
     return reply(200,{message:genericMessage});
   }
